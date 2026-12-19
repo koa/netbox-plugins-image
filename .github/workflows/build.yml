@@ -47,14 +47,17 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
+      # Ohne Datenbank: `manage.py check` verbindet sich seit Django 6.1 mit PostgreSQL
+      # (siehe scripts/smoke_test.py)
       - name: Smoke-Test (Plugins laden, Django-Checks)
         run: |
           docker run --rm \
             -e SECRET_KEY=dummydummydummydummydummydummydummydummydummydummy \
             -v "$PWD/configuration/plugins.py:/etc/netbox/config/plugins.py:ro" \
+            -v "$PWD/scripts/smoke_test.py:/smoke_test.py:ro" \
             --entrypoint /opt/netbox/venv/bin/python \
             netbox-plugins:test \
-            /opt/netbox/netbox/manage.py check
+            /smoke_test.py
 
       - name: Login ghcr.io
         if: github.event_name != 'pull_request'

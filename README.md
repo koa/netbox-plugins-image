@@ -29,7 +29,8 @@ Zusätzlich wird jeden Montag neu gebaut, damit Security-Fixes im Basis-Image an
 | `Dockerfile` | Basis-Image (Version von Renovate gepflegt), installiert Plugins, `collectstatic` |
 | `plugin_requirements.txt` | Plugins mit pip-Namen und exakter Version |
 | `configuration/plugins.py` | Modulnamen der Plugins – nur für Build und Smoke-Test |
-| `.github/workflows/build.yml` | Build, Smoke-Test (`manage.py check`), Multi-Arch-Push |
+| `scripts/smoke_test.py` | Smoke-Test ohne Datenbank: alle Plugins geladen, Django-Checks mit `databases=[]` |
+| `.github/workflows/build.yml` | Build, Smoke-Test, Multi-Arch-Push |
 | `renovate.json` | Automatische Updates inkl. Auto-Merge |
 
 ## Einrichtung (einmalig)
