@@ -6,3 +6,4 @@
 # netbox-bgp==<version>
 # netbox-topology-views==<version>
 netbox-plugin-dns==1.7.4
+netbox-notices==1.4.0

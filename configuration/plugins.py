@@ -3,7 +3,8 @@
 #
 # Hier die Modulnamen aller Plugins aus plugin_requirements.txt eintragen.
 PLUGINS = [
-    # "netbox_bgp",
-    # "netbox_topology_views",
-    "netbox_dns"
+    "notices"
 ]
+
+PLUGINS_CONFIG = {
+}
